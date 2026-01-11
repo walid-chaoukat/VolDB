@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Vol{% endblock %}
+
+{% block body %}
+    <div class="card">
+        <h1>Ajouter un Nouveau Vol</h1>
+
+        {{ include('vol/_form.html.twig') }}
+    </div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier le Vol{% endblock %}
+
+{% block body %}
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1>Modifier le Vol #{{ vol.id }}</h1>
+            {{ include('vol/_delete_form.html.twig') }}
+        </div>
+
+        {{ include('vol/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+    </div>
+{% endblock %}

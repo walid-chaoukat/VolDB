@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails du Vol{% endblock %}
+
+{% block body %}
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1>Détails du Vol <strong>{{ vol.numero }}</strong></h1>
+            <div class="actions">
+                <a href="{{ path('app_vol_edit', {'id': vol.id}) }}" class="btn btn-primary">Modifier</a>
+                {{ include('vol/_delete_form.html.twig') }}
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <th style="width: 250px;">ID</th>
+                        <td>{{ vol.id }}</td>
+                    </tr>
+                    <tr>
+                        <th>Numéro de Vol</th>
+                        <td><strong>{{ vol.numero }}</strong></td>
+                    </tr>
+                    <tr>
+                        <th>Destination</th>
+                        <td>{{ vol.destination }}</td>
+                    </tr>
+                    <tr>
+                        <th>Date et Heure de Départ</th>
+                        <td>{{ vol.dateDepart ? vol.dateDepart|date('d/m/Y H:i:s') : '' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Appareil (Avion)</th>
+                        <td>{{ vol.avion }}</td>
+                    </tr>
+                    <tr>
+                        <th>Nombre de Passagers</th>
+                        <td>{{ vol.nombrePassagers }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <a href="{{ path('app_vol_index') }}" class="btn btn-outline">Retour à la liste</a>
+        </div>
+    </div>
+{% endblock %}
